@@ -1,51 +1,53 @@
 'use client'
+import { useState } from 'react'
 import { CMultiSelect } from '@coreui/react-pro'
 
+const vegetarianOptions = Array.from({ length: 14 }, (_, i) => ({
+  value: i,
+  label: `Veg Item ${i + 1}`,
+}))
 
-export const stage3 = () => {
-  const options = [
-    {
-      value: 0,
-      label: 'Angular',
-    },
-    {
-      value: 1,
-      label: 'Bootstrap',
-    },
-    {
-      value: 2,
-      label: 'React.js',
-    },
-    {
-      value: 3,
-      label: 'Vue.js',
-    },
-    {
-      label: 'backend',
-      options: [
-        {
-          value: 4,
-          label: 'Django',
-        },
-        {
-          value: 5,
-          label: 'Laravel',
-        },
-        {
-          value: 6,
-          label: 'Node.js',
-        },
-      ],
-    },
-  ]
+export const Stage3 = () => {
+  const [selectedBreakfast, setSelectedBreakfast] = useState([])
+  const [selectedLunch, setSelectedLunch] = useState([])
+  const [selectedSnacks, setSelectedSnacks] = useState([])
+  const [selectedDinner, setSelectedDinner] = useState([])
+
+  const validateSelection = (meal) => {
+    return meal.length === 7
+  }
+
+  const renderMealSelect = (label, selected, setSelected) => {
+    const missingCount = 7 - selected.length
+    const isValid = validateSelection(selected)
+
+    return (
+      <div style={{ marginBottom: '2rem' }}>
+        <h4>{label}</h4>
+        <CMultiSelect
+          options={vegetarianOptions}
+          label={label}
+          text={`Select exactly 7 items for ${label}`}
+          search="global"
+          value={selected}
+          onChange={(e) => setSelected(e)}
+        />
+        {!isValid && (
+          <p style={{ color: 'red', marginTop: '0.5rem' }}>
+            {`Please select ${missingCount} more item${missingCount > 1 ? 's' : ''}.`}
+          </p>
+        )}
+      </div>
+    )
+  }
 
   return (
-    <CMultiSelect
-      options={options}
-      label="Framework"
-      text="Please select your framework."
-      search="global"
-      value={[3, 4, 5]}
-    />
+    <div style={{ padding: '2rem' }}>
+      {renderMealSelect('Breakfast', selectedBreakfast, setSelectedBreakfast)}
+      {renderMealSelect('Lunch', selectedLunch, setSelectedLunch)}
+      {renderMealSelect('Snacks', selectedSnacks, setSelectedSnacks)}
+      {renderMealSelect('Dinner', selectedDinner, setSelectedDinner)}
+    </div>
   )
 }
+export default Stage3;

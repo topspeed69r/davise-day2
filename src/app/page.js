@@ -3,7 +3,6 @@ import Head from "next/head";
 import Hero from "@/components/hero";
 import Stage1info from "@/components/Stage1info";
 import Stage2 from "@/components/Stage2";
-import Stage3 from "@/components/Stage3";
 
 export default function Home() {
   return (
@@ -25,7 +24,6 @@ export default function Home() {
         </div>
 
         <div className="mt-8 flex justify-center">
-          <Stage3 />
         </div>
 
       </div>
